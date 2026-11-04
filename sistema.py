@@ -1,14 +1,25 @@
 # ==========================================
 # PROJETO INTEGRADOR - UNISA
-# SISTEMA DE CONTROLE DE ESTOQUE
+# SISTEMA DE CONTROLE DE ESTOQUE (MULTIPLATAFORMA)
 # ==========================================
 import os
+import sys
+from pathlib import Path
 
-ARQUIVO_ESTOQUE = "dados_estoque.txt"
+# Configura o Terminal para aceitar UTF-8 no Windows e no Mac
+if sys.platform.startswith("win"):
+    os.system("chcp 65001 > nul 2>&1")
+
+# Garante que o caminho do arquivo funcione perfeitamente no Mac (/) e no Windows (\)
+ARQUIVO_ESTOQUE = Path(__file__).resolve().parent / "dados_estoque.txt"
+
+def limpar_tela():
+    # 'cls' para Windows, 'clear' para Mac/Linux
+    os.system("cls" if os.name == "nt" else "clear")
 
 def carregar_estoque():
     estoque = []
-    if os.path.exists(ARQUIVO_ESTOQUE):
+    if ARQUIVO_ESTOQUE.exists():
         with open(ARQUIVO_ESTOQUE, "r", encoding="utf-8") as f:
             for linha in f:
                 partes = linha.strip().split(";")
@@ -22,7 +33,9 @@ def salvar_estoque(estoque):
             f.write(f"{prod['nome']};{prod['quantidade']}\n")
 
 def exibir_menu():
-    print("\n=== SISTEMA DE GESTÃO DE ESTOQUE ===")
+    print("====================================")
+    print(" SISTEMA DE GESTÃO DE ESTOQUE - UNISA ")
+    print("====================================")
     print("1 - Cadastrar Produto")
     print("2 - Listar Produtos")
     print("3 - Remover Produto")
@@ -33,7 +46,7 @@ def main():
     
     while True:
         exibir_menu()
-        opcao = input("\nEscolha uma opção (1-4): ")
+        opcao = input("\nEscolha uma opcao (1-4): ")
         
         if opcao == "1":
             print("\n--- NOVO CADASTRO ---")
@@ -45,7 +58,9 @@ def main():
                 "quantidade": quantidade
             }
             estoque.append(produto)
-            print(f"Sucesso! Produto '{nome}' cadastrado.")
+            print(f"\nSucesso! Produto '{nome}' cadastrado.")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
             
         elif opcao == "2":
             print("\n--- LISTA DE PRODUTOS ---")
@@ -54,6 +69,8 @@ def main():
             else:
                 for i, prod in enumerate(estoque, 1):
                     print(f"{i}. Produto: {prod['nome']} | Quantidade: {prod['quantidade']}")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
                     
         elif opcao == "3":
             print("\n--- REMOVER PRODUTO ---")
@@ -64,21 +81,26 @@ def main():
                     print(f"{i}. Produto: {prod['nome']} | Quantidade: {prod['quantidade']}")
                 
                 try:
-                    indice = int(input("Digite o número do item que deseja remover: ")) - 1
+                    indice = int(input("\nDigite o numero do item que deseja remover: ")) - 1
                     if 0 <= indice < len(estoque):
                         removido = estoque.pop(indice)
-                        print(f"Produto '{removido['nome']}' removido com sucesso!")
+                        print(f"\nProduto '{removido['nome']}' removido com sucesso!")
                     else:
-                        print("Número inválido!")
+                        print("\nNumero invalido!")
                 except ValueError:
-                    print("Por favor, digite um número válido.")
+                    print("\nPor favor, digite um numero valido.")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
                     
         elif opcao == "4":
             salvar_estoque(estoque)
-            print("\Dados salvos com sucesso! Encerrando o sistema... Até logo!")
+            print("\nDados salvos com sucesso! Encerrando o sistema... Ate logo!")
             break
         else:
-            print("\nOpção inválida! Tente novamente.")
+            print("\nOpcao invalida! Tente novamente.")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
 
 if __name__ == "__main__":
+    limpar_tela()
     main()
