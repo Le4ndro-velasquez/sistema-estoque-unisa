@@ -1,6 +1,6 @@
 # ==========================================
 # PROJETO INTEGRADOR - UNISA
-# SISTEMA DE CONTROLE DE ESTOQUE (MULTIPLATAFORMA)
+# Sistema de Controle de Estoque
 # ==========================================
 import os
 import sys
@@ -10,11 +10,9 @@ from pathlib import Path
 if sys.platform.startswith("win"):
     os.system("chcp 65001 > nul 2>&1")
 
-# Garante que o caminho do arquivo funcione perfeitamente no Mac (/) e no Windows (\)
 ARQUIVO_ESTOQUE = Path(__file__).resolve().parent / "dados_estoque.txt"
 
 def limpar_tela():
-    # 'cls' para Windows, 'clear' para Mac/Linux
     os.system("cls" if os.name == "nt" else "clear")
 
 def carregar_estoque():
