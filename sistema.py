@@ -36,18 +36,20 @@ def exibir_menu():
     print("====================================")
     print("1 - Cadastrar Produto")
     print("2 - Listar Produtos")
-    print("3 - Remover Produto")
-    print("4 - Sair e Salvar")
+    print("3 - Buscar Produto")
+    print("4 - Ordenar Estoque (Ordem Alfabética)")
+    print("5 - Remover Produto")
+    print("6 - Gerar Relatório e Salvar (Sair)")
 
 def main():
     estoque = carregar_estoque()
     
     while True:
         exibir_menu()
-        opcao = input("\nEscolha uma opcao (1-4): ")
+        opcao = input("\nEscolha uma opcao (1-6): ")
         
         if opcao == "1":
-            print("\n--- NOVO CADASTRO ---")
+            print("\n--- CADASTRO DE PRODUTO ---")
             nome = input("Digite o nome do produto: ")
             quantidade = input("Digite a quantidade em estoque: ")
             
@@ -69,8 +71,37 @@ def main():
                     print(f"{i}. Produto: {prod['nome']} | Quantidade: {prod['quantidade']}")
             input("\nPressione ENTER para continuar...")
             limpar_tela()
-                    
+            
         elif opcao == "3":
+            print("\n--- BUSCAR PRODUTO ---")
+            if len(estoque) == 0:
+                print("O estoque está vazio.")
+            else:
+                termo = input("Digite o nome (ou parte do nome) do produto: ").lower()
+                encontrados = [p for p in estoque if termo in p['nome'].lower()]
+                
+                if encontrados:
+                    print(f"\nProdutos encontrados ({len(encontrados)}):")
+                    for prod in encontrados:
+                        print(f"- Produto: {prod['nome']} | Quantidade: {prod['quantidade']}")
+                else:
+                    print("\nNenhum produto encontrado com esse termo.")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
+
+        elif opcao == "4":
+            print("\n--- ORDENAR ESTOQUE ---")
+            if len(estoque) == 0:
+                print("O estoque está vazio.")
+            else:
+                estoque.sort(key=lambda x: x['nome'].lower())
+                print("Estoque ordenado por ordem alfabética com sucesso!")
+                for i, prod in enumerate(estoque, 1):
+                    print(f"{i}. Produto: {prod['nome']} | Quantidade: {prod['quantidade']}")
+            input("\nPressione ENTER para continuar...")
+            limpar_tela()
+                    
+        elif opcao == "5":
             print("\n--- REMOVER PRODUTO ---")
             if len(estoque) == 0:
                 print("O estoque está vazio. Nada para remover.")
@@ -90,9 +121,10 @@ def main():
             input("\nPressione ENTER para continuar...")
             limpar_tela()
                     
-        elif opcao == "4":
+        elif opcao == "6":
             salvar_estoque(estoque)
-            print("\nDados salvos com sucesso! Encerrando o sistema... Ate logo!")
+            print("\nRelatório gerado e dados salvos em 'dados_estoque.txt'!")
+            print("Encerrando o sistema... Até logo!")
             break
         else:
             print("\nOpcao invalida! Tente novamente.")
